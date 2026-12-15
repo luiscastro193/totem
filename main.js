@@ -229,6 +229,7 @@ async function registerPlayers(host) {
 		channel.addEventListener('message', event => handleMessage(player, event.data));
 		
 		channel.addEventListener('close', () => {
+			if (hostChannels.get(player) != channel) return;
 			hostChannels.delete(player);
 			if (gameInitiated)
 				finishGame();
